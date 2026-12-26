@@ -1,0 +1,1605 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>House of J&S Computer Training Center | O-Level CS Mock Exam</title>
+  <style>
+    :root {
+      --primary: #1e3a8a;
+      --secondary: #2563eb;
+      --accent: #f59e0b;
+      --bg: #f1f5f9;
+      --card: #ffffff;
+      --text: #1e293b;
+      --muted: #64748b;
+      --success: #16a34a;
+      --danger: #dc2626;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    /* Anti-Copy Selection Block */
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      -webkit-user-select: none;
+      -moz-user-select: none;
+      -ms-user-select: none;
+      user-select: none;
+      padding-bottom: 90px;
+    }
+
+    input, select, textarea {
+      -webkit-user-select: text;
+      user-select: text;
+    }
+
+    /* Header */
+    header {
+      background: linear-gradient(135deg, #0f172a, #1e3a8a);
+      color: #fff;
+      padding: 20px 24px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    .header-top {
+      max-width: 1100px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 15px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    /* Updated Logo Image Style */
+    .brand-logo {
+      width: 56px;
+      height: 56px;
+      object-fit: contain;
+      background: #ffffff;
+      padding: 4px;
+      border-radius: 12px;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.3);
+      flex-shrink: 0;
+    }
+
+    .brand h1 {
+      font-size: 1.25rem;
+      letter-spacing: 0.5px;
+    }
+
+    .brand p {
+      font-size: 0.85rem;
+      color: #cbd5e1;
+    }
+
+    .timer-box {
+      background: rgba(255,255,255,0.12);
+      border: 1px solid rgba(255,255,255,0.25);
+      padding: 8px 16px;
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 700;
+      font-size: 1.1rem;
+    }
+
+    .timer-box.warning {
+      background: rgba(220, 38, 38, 0.8);
+      animation: pulse 1s infinite;
+    }
+
+    @keyframes pulse {
+      0% { transform: scale(1); }
+      50% { transform: scale(1.04); }
+      100% { transform: scale(1); }
+    }
+
+    /* Main Container */
+    .container {
+      max-width: 1000px;
+      margin: 24px auto;
+      padding: 0 16px;
+    }
+
+    /* Student Info Card */
+    .student-card {
+      background: var(--card);
+      border-radius: 12px;
+      padding: 20px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+      margin-bottom: 24px;
+      border-left: 5px solid var(--secondary);
+    }
+
+    .student-card h2 {
+      font-size: 1.1rem;
+      color: var(--primary);
+      margin-bottom: 12px;
+    }
+
+    .info-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 16px;
+    }
+
+    .field label {
+      display: block;
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--muted);
+      margin-bottom: 6px;
+    }
+
+    .field input {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      font-size: 0.95rem;
+      outline: none;
+    }
+
+    .field input:focus {
+      border-color: var(--secondary);
+      box-shadow: 0 0 0 3px rgba(37,99,235,0.15);
+    }
+
+    .exam-meta {
+      margin-top: 14px;
+      padding-top: 12px;
+      border-top: 1px dashed #cbd5e1;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 18px;
+      font-size: 0.9rem;
+      color: var(--muted);
+      font-weight: 600;
+    }
+
+    .exam-meta span strong {
+      color: var(--primary);
+    }
+
+    /* Question Cards */
+    .question-card {
+      background: var(--card);
+      border-radius: 12px;
+      padding: 22px;
+      margin-bottom: 20px;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.06);
+      border-left: 5px solid var(--primary);
+    }
+
+    .question-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    .q-title {
+      font-weight: 700;
+      color: var(--primary);
+      font-size: 1.05rem;
+    }
+
+    .marks-badge {
+      background: #dbeafe;
+      color: #1e40af;
+      padding: 4px 10px;
+      border-radius: 20px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    .q-text {
+      margin-bottom: 14px;
+      font-size: 0.98rem;
+    }
+
+    .q-sub {
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 8px;
+      padding: 14px;
+      margin-top: 10px;
+    }
+
+    .inline-blank {
+      display: inline-block;
+      margin: 4px 4px;
+    }
+
+    .inline-blank select,
+    .inline-blank input[type="text"] {
+      padding: 6px 10px;
+      border: 1px solid #94a3b8;
+      border-radius: 6px;
+      font-size: 0.92rem;
+      background: #fff;
+      min-width: 150px;
+    }
+
+    .options-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-top: 10px;
+    }
+
+    .option-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 10px 12px;
+      border: 1px solid #e2e8f0;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: background 0.15s;
+    }
+
+    .option-item:hover {
+      background: #f8fafc;
+    }
+
+    .option-item input {
+      margin-top: 4px;
+      cursor: pointer;
+    }
+
+    textarea.short-answer {
+      width: 100%;
+      min-height: 85px;
+      padding: 10px;
+      border: 1px solid #94a3b8;
+      border-radius: 8px;
+      font-family: inherit;
+      font-size: 0.95rem;
+      resize: vertical;
+    }
+
+    .matching-row {
+      display: grid;
+      grid-template-columns: 1fr 1.2fr;
+      gap: 12px;
+      align-items: center;
+      padding: 10px 0;
+      border-bottom: 1px dashed #e2e8f0;
+    }
+
+    .matching-row:last-child {
+      border-bottom: none;
+    }
+
+    .matching-row select {
+      width: 100%;
+      padding: 8px 10px;
+      border: 1px solid #94a3b8;
+      border-radius: 6px;
+      font-size: 0.92rem;
+    }
+
+    /* Submit Bar */
+    .submit-bar {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: #ffffff;
+      border-top: 2px solid #cbd5e1;
+      padding: 14px 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      z-index: 90;
+      box-shadow: 0 -4px 12px rgba(0,0,0,0.08);
+    }
+
+    .submit-bar .progress-text {
+      font-weight: 600;
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+
+    .btn {
+      background: var(--secondary);
+      color: #fff;
+      border: none;
+      padding: 12px 28px;
+      border-radius: 8px;
+      font-size: 1rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+
+    .btn:hover {
+      background: #1d4ed8;
+    }
+
+    .btn-danger {
+      background: var(--danger);
+    }
+
+    .btn-danger:hover {
+      background: #b91c1c;
+    }
+
+    /* Results Section */
+    .result-container {
+      display: none;
+      margin-top: 30px;
+    }
+
+    .score-banner {
+      background: linear-gradient(135deg, #1e3a8a, #2563eb);
+      color: #fff;
+      border-radius: 14px;
+      padding: 28px;
+      text-align: center;
+      margin-bottom: 24px;
+      box-shadow: 0 6px 18px rgba(37,99,235,0.3);
+    }
+
+    .score-banner h2 {
+      font-size: 1.6rem;
+      margin-bottom: 8px;
+    }
+
+    .score-number {
+      font-size: 3.2rem;
+      font-weight: 900;
+      color: #fde047;
+      line-height: 1.1;
+      margin: 10px 0;
+    }
+
+    .review-card {
+      background: #fff;
+      border-radius: 12px;
+      padding: 20px;
+      margin-bottom: 16px;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.08);
+      border-left: 6px solid var(--secondary);
+    }
+
+    .review-card.full-mark {
+      border-left-color: var(--success);
+    }
+
+    .review-card.zero-mark {
+      border-left-color: var(--danger);
+    }
+
+    .review-header {
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+      font-weight: 700;
+      margin-bottom: 10px;
+    }
+
+    .ans-box {
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 8px;
+      padding: 10px 14px;
+      margin-top: 8px;
+      font-size: 0.93rem;
+    }
+
+    .ans-box.student {
+      border-left: 4px solid #3b82f6;
+    }
+
+    .ans-box.correct {
+      border-left: 4px solid #16a34a;
+      background: #f0fdf4;
+    }
+
+    .ans-box.explain {
+      border-left: 4px solid #f59e0b;
+      background: #fffbeb;
+    }
+
+    /* Warning & Anti-cheat Overlay */
+    .toast {
+      position: fixed;
+      top: 85px;
+      right: 20px;
+      background: #dc2626;
+      color: #fff;
+      padding: 12px 18px;
+      border-radius: 8px;
+      font-weight: 600;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.25);
+      z-index: 200;
+      display: none;
+    }
+
+    .devtools-lock {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.97);
+      color: #fff;
+      z-index: 9999;
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 30px;
+    }
+
+    .devtools-lock h2 {
+      color: #ef4444;
+      font-size: 2rem;
+      margin-bottom: 12px;
+    }
+
+    /* Watermark */
+    .watermark {
+      position: fixed;
+      bottom: 75px;
+      left: 12px;
+      font-size: 0.75rem;
+      color: rgba(100, 116, 139, 0.55);
+      pointer-events: none;
+      z-index: 80;
+    }
+
+    @media print {
+      body { display: none !important; }
+    }
+  </style>
+</head>
+<body oncontextmenu="return false">
+
+  <!-- Anti-Cheat DevTools Lock Overlay -->
+  <div id="devtoolsLock" class="devtools-lock">
+    <h2>⚠️ SECURITY LOCK</h2>
+    <p>Developer Tools / Inspect Element detected.<br>Please close Developer Tools to continue the exam.</p>
+  </div>
+
+  <!-- Tab Switch Warning Toast -->
+  <div id="toast" class="toast">⚠️ Tab switch detected!</div>
+
+  <!-- Header -->
+  <header>
+    <div class="header-top">
+      <div class="brand">
+        <!-- Updated Logo Image -->
+        <img src="logo1.png" alt="House of J&S Logo" class="brand-logo" />
+        <div>
+          <h1>House of J&amp;S Computer Training Center</h1>
+          <p>O-Level Computer Science — Chapter 2: Software Mock Exam</p>
+        </div>
+      </div>
+      <div id="timerBox" class="timer-box">
+        ⏱️ <span id="timerDisplay">60:00</span>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Exam Container -->
+  <div class="container" id="examContainer">
+    <div class="student-card">
+      <h2>Student Examination Information</h2>
+      <div class="info-grid">
+        <div class="field">
+          <label for="studentName">Student Name *</label>
+          <input type="text" id="studentName" placeholder="Enter your full name" required />
+        </div>
+        <div class="field">
+          <label for="studentId">Roll Number / ID *</label>
+          <input type="text" id="studentId" placeholder="e.g., JS-2025-001" required />
+        </div>
+      </div>
+      <div class="exam-meta">
+        <span>📘 <strong>Subject:</strong> O-Level Computer Science</span>
+        <span>📖 <strong>Chapter:</strong> 2 - Software</span>
+        <span>⏰ <strong>Duration:</strong> 1 Hour (60 Mins)</span>
+        <span>💯 <strong>Total Marks:</strong> 100</span>
+      </div>
+    </div>
+
+    <form id="examForm">
+      <div id="questionsMount"></div>
+    </form>
+
+    <!-- Results Section (Shown after submit) -->
+    <div id="resultSection" class="result-container">
+      <div class="score-banner">
+        <h2>Examination Result — House of J&amp;S Computer Training Center</h2>
+        <p id="resStudentInfo"></p>
+        <div class="score-number" id="resScore">0 / 100</div>
+        <p id="resGrade"></p>
+      </div>
+      <div id="reviewMount"></div>
+    </div>
+  </div>
+
+  <!-- Dynamic Watermark -->
+  <div class="watermark" id="watermark">House of J&S Computer Training Center — Protected Exam</div>
+
+  <!-- Bottom Submit Bar -->
+  <div class="submit-bar" id="submitBar">
+    <div class="progress-text" id="progressText">Questions: 20 | Total: 100 Marks</div>
+    <button type="button" class="btn" id="submitBtn" onclick="submitExam()">Submit Exam &amp; Check Result</button>
+  </div>
+
+  <script>
+    (function() {
+      // =========================================================================
+      // ANTI-CHEAT / ANTI-COPY PROTECTION
+      // =========================================================================
+      let tabSwitchCount = 0;
+      let examSubmitted = false;
+      const MAX_TAB_SWITCHES = 3;
+
+      // Block Right Click
+      document.addEventListener('contextmenu', e => e.preventDefault());
+
+      // Block Copy / Cut / Drag
+      document.addEventListener('copy', e => {
+        if (!['INPUT', 'TEXTAREA'].includes(e.target.tagName)) e.preventDefault();
+      });
+      document.addEventListener('cut', e => {
+        if (!['INPUT', 'TEXTAREA'].includes(e.target.tagName)) e.preventDefault();
+      });
+      document.addEventListener('dragstart', e => e.preventDefault());
+
+      // Block DevTools & Shortcut Keys
+      document.addEventListener('keydown', function(e) {
+        const key = e.key.toUpperCase();
+        if (key === 'F12') { e.preventDefault(); return false; }
+        if (e.ctrlKey && e.shiftKey && ['I','J','C'].includes(key)) { e.preventDefault(); return false; }
+        if (e.ctrlKey && ['U','S','P','C','X'].includes(key)) {
+          if (!['INPUT', 'TEXTAREA'].includes(e.target.tagName) || key === 'U' || key === 'S' || key === 'P') {
+            e.preventDefault();
+            return false;
+          }
+        }
+        if (e.metaKey && ['U','S','P'].includes(key)) { e.preventDefault(); return false; }
+        if (e.key === 'PrintScreen') {
+          navigator.clipboard && navigator.clipboard.writeText('');
+          showToast('📸 Screenshot blocked by Anti-Cheat Protection!');
+          e.preventDefault();
+        }
+      });
+
+      // DevTools Open Detection
+      const devtoolsLock = document.getElementById('devtoolsLock');
+      setInterval(() => {
+        if (examSubmitted) return;
+        const threshold = 170;
+        const widthDiff = window.outerWidth - window.innerWidth;
+        const heightDiff = window.outerHeight - window.innerHeight;
+        if (widthDiff > threshold || heightDiff > threshold) {
+          devtoolsLock.style.display = 'flex';
+        } else {
+          devtoolsLock.style.display = 'none';
+        }
+      }, 800);
+
+      // Tab Switch Detection
+      function showToast(msg) {
+        const toast = document.getElementById('toast');
+        toast.textContent = msg;
+        toast.style.display = 'block';
+        setTimeout(() => { toast.style.display = 'none'; }, 3500);
+      }
+
+      document.addEventListener('visibilitychange', () => {
+        if (document.hidden && !examSubmitted) {
+          tabSwitchCount++;
+          showToast(`⚠️ Tab switch detected (${tabSwitchCount}/${MAX_TAB_SWITCHES})!`);
+          if (tabSwitchCount >= MAX_TAB_SWITCHES) {
+            alert('Too many tab switches! Your exam will be submitted automatically.');
+            submitExam();
+          }
+        }
+      });
+
+      // Update Watermark with Student Name
+      const nameInput = document.getElementById('studentName');
+      const idInput = document.getElementById('studentId');
+      const watermark = document.getElementById('watermark');
+
+      function updateWatermark() {
+        const n = nameInput.value.trim() || 'Student';
+        const id = idInput.value.trim() || 'ID';
+        watermark.textContent = `Protected Exam | House of J&S | ${n} (${id})`;
+      }
+      nameInput.addEventListener('input', updateWatermark);
+      idInput.addEventListener('input', updateWatermark);
+
+      // =========================================================================
+      // O-LEVEL QUESTIONS DATA (20 Questions x 5 Marks = 100 Marks)
+      // Based strictly on Chapter 2: Software (House of J&S Notes)
+      // =========================================================================
+      const questions = [
+        {
+          id: 'q1',
+          marks: 5,
+          title: '1. Definition and Categories of Software',
+          html: `
+            <p class="q-text">Complete the following statements about software:</p>
+            <div class="q-sub">
+              <p>• Software is the set of
+                <span class="inline-blank">
+                  <select id="q1_1">
+                    <option value="">--Select--</option>
+                    <option value="programs">programs</option>
+                    <option value="cables">cables</option>
+                    <option value="chips">chips</option>
+                  </select>
+                </span> that control the
+                <span class="inline-blank">
+                  <select id="q1_2">
+                    <option value="">--Select--</option>
+                    <option value="hardware">hardware</option>
+                    <option value="users">users</option>
+                    <option value="internet">internet</option>
+                  </select>
+                </span>; they live on the computer system but cannot be
+                <span class="inline-blank">
+                  <select id="q1_3">
+                    <option value="">--Select--</option>
+                    <option value="physically touched">physically touched</option>
+                    <option value="installed">installed</option>
+                    <option value="updated">updated</option>
+                  </select>
+                </span>.
+              </p>
+              <p style="margin-top:8px;">• Software can be broken down into two categories:
+                <strong>Application software</strong> and
+                <span class="inline-blank">
+                  <select id="q1_4">
+                    <option value="">--Select--</option>
+                    <option value="System software">System software</option>
+                    <option value="Network hardware">Network hardware</option>
+                    <option value="Firmware storage">Firmware storage</option>
+                  </select>
+                </span>.
+              </p>
+            </div>
+          `,
+          grade: function() {
+            const keys = [
+              { id: 'q1_1', ans: 'programs', mark: 1 },
+              { id: 'q1_2', ans: 'hardware', mark: 1.5 },
+              { id: 'q1_3', ans: 'physically touched', mark: 1.5 },
+              { id: 'q1_4', ans: 'System software', mark: 1 }
+            ];
+            let score = 0, stu = [], corr = [];
+            keys.forEach(k => {
+              const val = document.getElementById(k.id).value;
+              stu.push(val || '(Not answered)');
+              corr.push(k.ans);
+              if (val === k.ans) score += k.mark;
+            });
+            return {
+              score: Math.min(5, score),
+              studentAns: stu.join(' | '),
+              correctAns: corr.join(' | '),
+              explanation: 'Software is the set of programs that control hardware, cannot be physically touched, and is divided into Application software and System software.'
+            };
+          }
+        },
+        {
+          id: 'q2',
+          marks: 5,
+          title: '2. Categories of Application Software',
+          html: `
+            <p class="q-text">Select the <strong>5</strong> common categories of application software listed in the syllabus (5 marks, 1 mark each):</p>
+            <div class="options-list">
+              <label class="option-item"><input type="checkbox" name="q2" value="Word processing" /> Word processing (creating and editing text documents)</label>
+              <label class="option-item"><input type="checkbox" name="q2" value="Spreadsheet" /> Spreadsheet (organising and analysing data in a grid format)</label>
+              <label class="option-item"><input type="checkbox" name="q2" value="Database management systems" /> Database management systems (storing, retrieving and managing data in databases)</label>
+              <label class="option-item"><input type="checkbox" name="q2" value="Computer-Aided Design (CAD)" /> Computer-Aided Design (CAD) (designing and modelling objects in 2D or 3D)</label>
+              <label class="option-item"><input type="checkbox" name="q2" value="Video editing" /> Video editing (creating and modifying video files)</label>
+              <label class="option-item"><input type="checkbox" name="q2" value="Compilers" /> Compilers (translating high-level languages into machine code)</label>
+              <label class="option-item"><input type="checkbox" name="q2" value="Linkers" /> Linkers (combining object files into a single executable program)</label>
+              <label class="option-item"><input type="checkbox" name="q2" value="Device drivers" /> Device drivers (controlling hardware components and peripherals)</label>
+            </div>
+          `,
+          grade: function() {
+            const correct = ['Word processing', 'Spreadsheet', 'Database management systems', 'Computer-Aided Design (CAD)', 'Video editing'];
+            const checked = Array.from(document.querySelectorAll('input[name="q2"]:checked')).map(c => c.value);
+            let hits = 0, wrong = 0;
+            checked.forEach(v => {
+              if (correct.includes(v)) hits++;
+              else wrong++;
+            });
+            const score = Math.max(0, Math.min(5, hits - wrong * 0.5));
+            return {
+              score: score,
+              studentAns: checked.length ? checked.join(', ') : '(Not answered)',
+              correctAns: correct.join(', '),
+              explanation: 'Compilers, Linkers, and Device drivers are System software, not Application software.'
+            };
+          }
+        },
+        {
+          id: 'q3',
+          marks: 5,
+          title: '3. Examiner Tips and Tricks — Application Software',
+          html: `
+            <p class="q-text">According to the Examiner Tips and Tricks, when writing about application software in an exam, how should you refer to it?</p>
+            <div class="options-list">
+              <label class="option-item"><input type="radio" name="q3" value="A" /> A) By its commercial brand name (e.g., Microsoft Word)</label>
+              <label class="option-item"><input type="radio" name="q3" value="B" /> B) By its type (e.g., word processing) and not a brand name</label>
+              <label class="option-item"><input type="radio" name="q3" value="C" /> C) By its license cost only</label>
+              <label class="option-item"><input type="radio" name="q3" value="D" /> D) By its file extension</label>
+            </div>
+          `,
+          grade: function() {
+            const sel = document.querySelector('input[name="q3"]:checked');
+            const val = sel ? sel.value : '';
+            return {
+              score: val === 'B' ? 5 : 0,
+              studentAns: val || '(Not answered)',
+              correctAns: 'B) By its type (e.g., word processing) and not a brand name',
+              explanation: 'Examiner tip: Use "word processing" and not "Microsoft Word" to refer to the application software type.'
+            };
+          }
+        },
+        {
+          id: 'q4',
+          marks: 5,
+          title: '4. Essential Services of System Software',
+          html: `
+            <p class="q-text">Match each system software component to its correct function:</p>
+            <div class="q-sub">
+              <div class="matching-row">
+                <div><strong>1. Compiler</strong> (2 marks)</div>
+                <select id="q4_1">
+                  <option value="">--Choose function--</option>
+                  <option value="translate">Translating high-level programming languages into machine code</option>
+                  <option value="combine">Combining object files into a single executable program</option>
+                  <option value="hardware">Controlling hardware components and peripherals</option>
+                  <option value="maintain">Maintaining and optimising performance</option>
+                </select>
+              </div>
+              <div class="matching-row">
+                <div><strong>2. Linker</strong> (2 marks)</div>
+                <select id="q4_2">
+                  <option value="">--Choose function--</option>
+                  <option value="translate">Translating high-level programming languages into machine code</option>
+                  <option value="combine">Combining object files into a single executable program</option>
+                  <option value="hardware">Controlling hardware components and peripherals</option>
+                  <option value="maintain">Maintaining and optimising performance</option>
+                </select>
+              </div>
+              <div class="matching-row">
+                <div><strong>3. Device drivers</strong> (1 mark)</div>
+                <select id="q4_3">
+                  <option value="">--Choose function--</option>
+                  <option value="translate">Translating high-level programming languages into machine code</option>
+                  <option value="combine">Combining object files into a single executable program</option>
+                  <option value="hardware">Controlling hardware components and peripherals</option>
+                  <option value="maintain">Maintaining and optimising performance</option>
+                </select>
+              </div>
+            </div>
+          `,
+          grade: function() {
+            const v1 = document.getElementById('q4_1').value;
+            const v2 = document.getElementById('q4_2').value;
+            const v3 = document.getElementById('q4_3').value;
+            let score = 0;
+            if (v1 === 'translate') score += 2;
+            if (v2 === 'combine') score += 2;
+            if (v3 === 'hardware') score += 1;
+            return {
+              score: score,
+              studentAns: `Compiler: ${v1 || 'N/A'} | Linker: ${v2 || 'N/A'} | Device drivers: ${v3 || 'N/A'}`,
+              correctAns: 'Compiler: Translating high-level languages into machine code | Linker: Combining object files into a single executable program | Device drivers: Controlling hardware components and peripherals',
+              explanation: 'System software provides essential services: compilers, linkers, device drivers, OS, and utilities.'
+            };
+          }
+        },
+        {
+          id: 'q5',
+          marks: 5,
+          title: '5. Utility Software Definition',
+          html: `
+            <p class="q-text">What is utility software?</p>
+            <div class="options-list">
+              <label class="option-item"><input type="radio" name="q5" value="A" /> A) Software chosen by a user to create 3D models and edit videos</label>
+              <label class="option-item"><input type="radio" name="q5" value="B" /> B) Software designed to help maintain, enhance and troubleshoot/repair a computer system, performing a limited number of tasks</label>
+              <label class="option-item"><input type="radio" name="q5" value="C" /> C) Software that translates high-level code into machine code</label>
+              <label class="option-item"><input type="radio" name="q5" value="D" /> D) A physical peripheral device used to cool the CPU</label>
+            </div>
+          `,
+          grade: function() {
+            const sel = document.querySelector('input[name="q5"]:checked');
+            const val = sel ? sel.value : '';
+            return {
+              score: val === 'B' ? 5 : 0,
+              studentAns: val || '(Not answered)',
+              correctAns: 'B) Software designed to help maintain, enhance and troubleshoot/repair a computer system, performing a limited number of tasks',
+              explanation: 'Utility software maintains, enhances, and troubleshoots/repairs a computer system and performs a limited number of tasks.'
+            };
+          }
+        },
+        {
+          id: 'q6',
+          marks: 5,
+          title: '6. Defragmentation (Worked Example Style)',
+          html: `
+            <p class="q-text">Defragmentation software groups fragmented files back together in order to improve access speed.</p>
+            <div class="q-sub">
+              <p>a) Defragmentation can only be used on
+                <span class="inline-blank">
+                  <select id="q6_1">
+                    <option value="">--Select--</option>
+                    <option value="magnetic">magnetic</option>
+                    <option value="optical">optical</option>
+                    <option value="solid-state">solid-state (SSD)</option>
+                  </select>
+                </span> storage. (2.5 marks)
+              </p>
+              <p style="margin-top:10px;">b) How does utility software reduce access times for large files stored on magnetic media? By placing file data in
+                <span class="inline-blank">
+                  <select id="q6_2">
+                    <option value="">--Select--</option>
+                    <option value="adjacent sectors">adjacent sectors</option>
+                    <option value="random sectors">random sectors</option>
+                    <option value="cloud servers">cloud servers</option>
+                  </select>
+                </span> to reduce the need to spin the disc / seek across the platter surface. (2.5 marks)
+              </p>
+            </div>
+          `,
+          grade: function() {
+            const v1 = document.getElementById('q6_1').value;
+            const v2 = document.getElementById('q6_2').value;
+            let score = 0;
+            if (v1 === 'magnetic') score += 2.5;
+            if (v2 === 'adjacent sectors') score += 2.5;
+            return {
+              score: score,
+              studentAns: `a) ${v1 || 'N/A'} | b) ${v2 || 'N/A'}`,
+              correctAns: 'a) magnetic | b) adjacent sectors',
+              explanation: 'Defragmentation is only used on magnetic storage; placing file data in adjacent sectors reduces seek/spin time across the platter surface.'
+            };
+          }
+        },
+        {
+          id: 'q7',
+          marks: 5,
+          title: '7. Compression (Lossy vs Lossless)',
+          html: `
+            <p class="q-text">Which statement correctly describes <strong>Lossy</strong> and <strong>Lossless</strong> compression?</p>
+            <div class="options-list">
+              <label class="option-item"><input type="radio" name="q7" value="A" /> A) Lossy compression uses mathematics to order data efficiently so original files can always be re-created; Lossless physically removes data.</label>
+              <label class="option-item"><input type="radio" name="q7" value="B" /> B) Lossy compression physically removes data from the original data to reduce its size so the original file cannot be re-created; Lossless compression uses mathematics to order data more efficiently reducing its size so original files can be re-created as no data is lost.</label>
+              <label class="option-item"><input type="radio" name="q7" value="C" /> C) Both lossy and lossless compression permanently delete data.</label>
+              <label class="option-item"><input type="radio" name="q7" value="D" /> D) Compression increases the amount of secondary storage required.</label>
+            </div>
+          `,
+          grade: function() {
+            const sel = document.querySelector('input[name="q7"]:checked');
+            const val = sel ? sel.value : '';
+            return {
+              score: val === 'B' ? 5 : 0,
+              studentAns: val || '(Not answered)',
+              correctAns: 'B',
+              explanation: 'Lossy permanently removes data (cannot re-create); Lossless uses mathematics to order data efficiently without losing any data.'
+            };
+          }
+        },
+        {
+          id: 'q8',
+          marks: 5,
+          title: '8. Encryption and Task Manager',
+          html: `
+            <p class="q-text">Complete the sentences about Encryption and Task Manager:</p>
+            <div class="q-sub">
+              <p>• Encryption is the process of scrambling data using an algorithm from
+                <span class="inline-blank">
+                  <select id="q8_1">
+                    <option value="">--Select--</option>
+                    <option value="plain-text">plain-text</option>
+                    <option value="binary">binary</option>
+                    <option value="source code">source code</option>
+                  </select>
+                </span> to
+                <span class="inline-blank">
+                  <select id="q8_2">
+                    <option value="">--Select--</option>
+                    <option value="cipher-text">cipher-text</option>
+                    <option value="hardware">hardware</option>
+                    <option value="RAM">RAM</option>
+                  </select>
+                </span> to make it unreadable to users without the
+                <span class="inline-blank">
+                  <select id="q8_3">
+                    <option value="">--Select--</option>
+                    <option value="master key">master key</option>
+                    <option value="monitor">monitor</option>
+                    <option value="printer">printer</option>
+                  </select>
+                </span>.
+              </p>
+              <p style="margin-top:8px;">• Task manager is built into the
+                <span class="inline-blank">
+                  <select id="q8_4">
+                    <option value="">--Select--</option>
+                    <option value="operating system">operating system</option>
+                    <option value="compiler">compiler</option>
+                    <option value="linker">linker</option>
+                  </select>
+                </span> to allow users to monitor system
+                <span class="inline-blank">
+                  <select id="q8_5">
+                    <option value="">--Select--</option>
+                    <option value="resources">resources</option>
+                    <option value="cables">cables</option>
+                    <option value="invoices">invoices</option>
+                  </select>
+                </span> in order to troubleshoot potential problems.
+              </p>
+            </div>
+          `,
+          grade: function() {
+            const keys = [
+              { id: 'q8_1', ans: 'plain-text' },
+              { id: 'q8_2', ans: 'cipher-text' },
+              { id: 'q8_3', ans: 'master key' },
+              { id: 'q8_4', ans: 'operating system' },
+              { id: 'q8_5', ans: 'resources' }
+            ];
+            let score = 0, stu = [], corr = [];
+            keys.forEach(k => {
+              const v = document.getElementById(k.id).value;
+              stu.push(v || 'N/A');
+              corr.push(k.ans);
+              if (v === k.ans) score += 1;
+            });
+            return {
+              score: score,
+              studentAns: stu.join(' | '),
+              correctAns: corr.join(' | '),
+              explanation: 'Encryption converts plain-text to cipher-text using an algorithm without the master key; Task Manager is built into the OS to monitor system resources.'
+            };
+          }
+        },
+        {
+          id: 'q9',
+          marks: 5,
+          title: '9. Operating System Definition and Role',
+          html: `
+            <p class="q-text">What is an operating system (OS)?</p>
+            <div class="options-list">
+              <label class="option-item"><input type="radio" name="q9" value="A" /> A) An application suite designed to create newsletters and leaflets</label>
+              <label class="option-item"><input type="radio" name="q9" value="B" /> B) Software that provides an interface between the user and the hardware in a computer system, hiding the complexities of the hardware from the user</label>
+              <label class="option-item"><input type="radio" name="q9" value="C" /> C) A utility tool that only encrypts files on a magnetic drive</label>
+              <label class="option-item"><input type="radio" name="q9" value="D" /> D) A physical circuit board that connects the CPU to RAM</label>
+            </div>
+          `,
+          grade: function() {
+            const sel = document.querySelector('input[name="q9"]:checked');
+            const val = sel ? sel.value : '';
+            return {
+              score: val === 'B' ? 5 : 0,
+              studentAns: val || '(Not answered)',
+              correctAns: 'B) Software that provides an interface between the user and the hardware in a computer system, hiding complexities of hardware',
+              explanation: 'An OS provides an interface between the user and hardware (e.g., user does not need to know where data is kept on secondary storage).'
+            };
+          }
+        },
+        {
+          id: 'q10',
+          marks: 5,
+          title: '10. Single User vs Network Operating Systems',
+          html: `
+            <p class="q-text">Compare Single User and Network Operating Systems by selecting the correct terms:</p>
+            <div class="q-sub">
+              <p>• A
+                <span class="inline-blank">
+                  <select id="q10_1">
+                    <option value="">--Select--</option>
+                    <option value="Network">Network</option>
+                    <option value="Single user">Single user</option>
+                  </select>
+                </span> OS provides access to network storage and shared resources. (1.5 marks)
+              </p>
+              <p style="margin-top:8px;">• A
+                <span class="inline-blank">
+                  <select id="q10_2">
+                    <option value="">--Select--</option>
+                    <option value="Single user">Single user</option>
+                    <option value="Network">Network</option>
+                  </select>
+                </span> OS allows for a single general user and has no option to customize user interface for different users. (1.5 marks)
+              </p>
+              <p style="margin-top:8px;">• In a network OS, the server is sent requests when users log in with
+                <span class="inline-blank">
+                  <select id="q10_3">
+                    <option value="">--Select--</option>
+                    <option value="username and passwords">username and passwords</option>
+                    <option value="Gantt charts">Gantt charts</option>
+                  </select>
+                </span>, and
+                <span class="inline-blank">
+                  <select id="q10_4">
+                    <option value="">--Select--</option>
+                    <option value="user accounts">user accounts</option>
+                    <option value="print spoolers">print spoolers</option>
+                  </select>
+                </span> are kept separate to ensure users cannot access each other's files. (2 marks)
+              </p>
+            </div>
+          `,
+          grade: function() {
+            const v1 = document.getElementById('q10_1').value;
+            const v2 = document.getElementById('q10_2').value;
+            const v3 = document.getElementById('q10_3').value;
+            const v4 = document.getElementById('q10_4').value;
+            let score = 0;
+            if (v1 === 'Network') score += 1.5;
+            if (v2 === 'Single user') score += 1.5;
+            if (v3 === 'username and passwords') score += 1;
+            if (v4 === 'user accounts') score += 1;
+            return {
+              score: score,
+              studentAns: `${v1 || 'N/A'} | ${v2 || 'N/A'} | ${v3 || 'N/A'} | ${v4 || 'N/A'}`,
+              correctAns: 'Network | Single user | username and passwords | user accounts',
+              explanation: 'Network OS manages shared resources, login credentials, and separate user accounts; Single user OS serves a single general user.'
+            };
+          }
+        },
+        {
+          id: 'q11',
+          marks: 5,
+          title: '11. OS Resource Management: Memory',
+          html: `
+            <p class="q-text">Select the <strong>5</strong> correct statements about Memory Management carried out by the Operating System (1 mark each):</p>
+            <div class="options-list">
+              <label class="option-item"><input type="checkbox" name="q11" value="ram_alloc" /> Allocates main memory (RAM) between different programs that are open at the same time</label>
+              <label class="option-item"><input type="checkbox" name="q11" value="secondary_primary" /> Responsible for copying programs and data from secondary to primary storage as needed</label>
+              <label class="option-item"><input type="checkbox" name="q11" value="priority" /> RAM is allocated based on priority and fairness (system applications essential may have higher priority than user applications)</label>
+              <label class="option-item"><input type="checkbox" name="q11" value="dynamic" /> Dynamically manages memory, adjusting allocation as needed to maintain optimal system performance</label>
+              <label class="option-item"><input type="checkbox" name="q11" value="multitasking" /> Memory management makes multitasking possible</label>
+              <label class="option-item"><input type="checkbox" name="q11" value="wrong1" /> Divides processor time into small chunks called time slicing</label>
+              <label class="option-item"><input type="checkbox" name="q11" value="wrong2" /> Translates high-level programming languages into machine code</label>
+            </div>
+          `,
+          grade: function() {
+            const correct = ['ram_alloc', 'secondary_primary', 'priority', 'dynamic', 'multitasking'];
+            const checked = Array.from(document.querySelectorAll('input[name="q11"]:checked')).map(c => c.value);
+            let hits = 0, wrong = 0;
+            checked.forEach(v => {
+              if (correct.includes(v)) hits++;
+              else wrong++;
+            });
+            const score = Math.max(0, Math.min(5, hits - wrong * 0.5));
+            return {
+              score: score,
+              studentAns: checked.length ? checked.join(', ') : '(Not answered)',
+              correctAns: correct.join(', '),
+              explanation: 'Time slicing is Processor management, and translating code is a Compiler function.'
+            };
+          }
+        },
+        {
+          id: 'q12',
+          marks: 5,
+          title: '12. OS Resource Management: Processor',
+          html: `
+            <p class="q-text">Complete the sentences about Processor Management:</p>
+            <div class="q-sub">
+              <p>• Processor management divides time into small chunks known as
+                <span class="inline-blank">
+                  <select id="q12_1">
+                    <option value="">--Select--</option>
+                    <option value="time slicing">time slicing</option>
+                    <option value="print spooling">print spooling</option>
+                    <option value="defragmentation">defragmentation</option>
+                  </select>
+                </span> and allocates them to different programs. (2 marks)
+              </p>
+              <p style="margin-top:8px;">• The CPU can only execute
+                <span class="inline-blank">
+                  <select id="q12_2">
+                    <option value="">--Select--</option>
+                    <option value="one">one</option>
+                    <option value="ten">ten</option>
+                    <option value="one million">one million</option>
+                  </select>
+                </span> instruction at a time, but can execute billions in one second. (1.5 marks)
+              </p>
+              <p style="margin-top:8px;">• The OS decides what programs get access to the CPU to give the user the perception of
+                <span class="inline-blank">
+                  <select id="q12_3">
+                    <option value="">--Select--</option>
+                    <option value="multitasking">multitasking</option>
+                    <option value="compression">compression</option>
+                    <option value="encryption">encryption</option>
+                  </select>
+                </span>. (1.5 marks)
+              </p>
+            </div>
+          `,
+          grade: function() {
+            const v1 = document.getElementById('q12_1').value;
+            const v2 = document.getElementById('q12_2').value;
+            const v3 = document.getElementById('q12_3').value;
+            let score = 0;
+            if (v1 === 'time slicing') score += 2;
+            if (v2 === 'one') score += 1.5;
+            if (v3 === 'multitasking') score += 1.5;
+            return {
+              score: score,
+              studentAns: `1) ${v1 || 'N/A'} | 2) ${v2 || 'N/A'} | 3) ${v3 || 'N/A'}`,
+              correctAns: '1) time slicing | 2) one | 3) multitasking',
+              explanation: 'Processor management uses time slicing; CPU executes one instruction at a time, creating perception of multitasking.'
+            };
+          }
+        },
+        {
+          id: 'q13',
+          marks: 5,
+          title: '13. OS File Management and Security',
+          html: `
+            <p class="q-text">Select the <strong>5</strong> correct statements about OS File Management and Security (1 mark each):</p>
+            <div class="options-list">
+              <label class="option-item"><input type="checkbox" name="q13" value="create" /> Gives user ability to create, name, rename, copy, move and delete files/folders</label>
+              <label class="option-item"><input type="checkbox" name="q13" value="permissions" /> Allows users to control who can access, modify and delete files/folders (permissions)</label>
+              <label class="option-item"><input type="checkbox" name="q13" value="search" /> Provides a search facility to find specific files based on various criteria</label>
+              <label class="option-item"><input type="checkbox" name="q13" value="audit" /> Audits (keeps a log of) files created by users, accesses, edits and deletes</label>
+              <label class="option-item"><input type="checkbox" name="q13" value="firewall" /> Operating systems can provide software firewalls and enable different users to log onto a computer</label>
+              <label class="option-item"><input type="checkbox" name="q13" value="wrong1" /> Physically cleans dust from magnetic platters using a laser</label>
+              <label class="option-item"><input type="checkbox" name="q13" value="wrong2" /> Replaces the CPU when instructions are executed</label>
+            </div>
+          `,
+          grade: function() {
+            const correct = ['create', 'permissions', 'search', 'audit', 'firewall'];
+            const checked = Array.from(document.querySelectorAll('input[name="q13"]:checked')).map(c => c.value);
+            let hits = 0, wrong = 0;
+            checked.forEach(v => {
+              if (correct.includes(v)) hits++;
+              else wrong++;
+            });
+            const score = Math.max(0, Math.min(5, hits - wrong * 0.5));
+            return {
+              score: score,
+              studentAns: checked.length ? checked.join(', ') : '(Not answered)',
+              correctAns: correct.join(', '),
+              explanation: 'OS file/security management includes file operations, permissions, search, audit logs, user logins, and software firewalls.'
+            };
+          }
+        },
+        {
+          id: 'q14',
+          marks: 5,
+          title: '14. Print Spooling',
+          html: `
+            <p class="q-text">Complete the sentences about Print Spooling:</p>
+            <div class="q-sub">
+              <p>• The spooler creates a temporary holding area called a
+                <span class="inline-blank">
+                  <select id="q14_1">
+                    <option value="">--Select--</option>
+                    <option value="queue">queue</option>
+                    <option value="compiler">compiler</option>
+                    <option value="firewall">firewall</option>
+                  </select>
+                </span> for the print job. (2.5 marks)
+              </p>
+              <p style="margin-top:10px;">• Queuing pages increases
+                <span class="inline-blank">
+                  <select id="q14_2">
+                    <option value="">--Select--</option>
+                    <option value="efficiency">efficiency</option>
+                    <option value="fragmentation">fragmentation</option>
+                    <option value="cipher-text">cipher-text</option>
+                  </select>
+                </span>. (2.5 marks)
+              </p>
+            </div>
+          `,
+          grade: function() {
+            const v1 = document.getElementById('q14_1').value;
+            const v2 = document.getElementById('q14_2').value;
+            let score = 0;
+            if (v1 === 'queue') score += 2.5;
+            if (v2 === 'efficiency') score += 2.5;
+            return {
+              score: score,
+              studentAns: `1) ${v1 || 'N/A'} | 2) ${v2 || 'N/A'}`,
+              correctAns: '1) queue | 2) efficiency',
+              explanation: 'Print spooling creates a temporary holding area (queue) for the print job; queuing pages increases efficiency.'
+            };
+          }
+        },
+        {
+          id: 'q15',
+          marks: 5,
+          title: '15. Desktop Publishing Software',
+          html: `
+            <p class="q-text">Which application software is used for tasks that involve complicated page layouts such as newsletters and leaflets?</p>
+            <div class="options-list">
+              <label class="option-item"><input type="radio" name="q15" value="A" /> A) Spreadsheet software</label>
+              <label class="option-item"><input type="radio" name="q15" value="B" /> B) Desktop publishing software</label>
+              <label class="option-item"><input type="radio" name="q15" value="C" /> C) Database management software</label>
+              <label class="option-item"><input type="radio" name="q15" value="D" /> D) Utility defragmentation software</label>
+            </div>
+          `,
+          grade: function() {
+            const sel = document.querySelector('input[name="q15"]:checked');
+            const val = sel ? sel.value : '';
+            return {
+              score: val === 'B' ? 5 : 0,
+              studentAns: val || '(Not answered)',
+              correctAns: 'B) Desktop publishing software',
+              explanation: 'Desktop publishing software is used for tasks involving complicated page layouts like newsletters and leaflets.'
+            };
+          }
+        },
+        {
+          id: 'q16',
+          marks: 5,
+          title: '16. Project Management Software Features',
+          html: `
+            <p class="q-text">Match each Project Management Software feature to its definition:</p>
+            <div class="q-sub">
+              <div class="matching-row">
+                <div><strong>1. Timeline</strong> (2 marks)</div>
+                <select id="q16_1">
+                  <option value="">--Choose definition--</option>
+                  <option value="graphical">Shows a graphical representation of events and the time and order in which they occur</option>
+                  <option value="shortest">Allows a project manager to see the shortest time a project will take to complete</option>
+                  <option value="deadline">A time or date by which a task must be completed</option>
+                </select>
+              </div>
+              <div class="matching-row">
+                <div><strong>2. Critical path</strong> (2 marks)</div>
+                <select id="q16_2">
+                  <option value="">--Choose definition--</option>
+                  <option value="graphical">Shows a graphical representation of events and the time and order in which they occur</option>
+                  <option value="shortest">Allows a project manager to see the shortest time a project will take to complete</option>
+                  <option value="deadline">A time or date by which a task must be completed</option>
+                </select>
+              </div>
+              <div class="matching-row">
+                <div><strong>3. Milestones</strong> (1 mark)</div>
+                <select id="q16_3">
+                  <option value="">--Choose definition--</option>
+                  <option value="graphical">Shows a graphical representation of events and the time and order in which they occur</option>
+                  <option value="shortest">Allows a project manager to see the shortest time a project will take to complete</option>
+                  <option value="deadline">A time or date by which a task must be completed</option>
+                </select>
+              </div>
+            </div>
+          `,
+          grade: function() {
+            const v1 = document.getElementById('q16_1').value;
+            const v2 = document.getElementById('q16_2').value;
+            const v3 = document.getElementById('q16_3').value;
+            let score = 0;
+            if (v1 === 'graphical') score += 2;
+            if (v2 === 'shortest') score += 2;
+            if (v3 === 'deadline') score += 1;
+            return {
+              score: score,
+              studentAns: `Timeline: ${v1 || 'N/A'} | Critical path: ${v2 || 'N/A'} | Milestones: ${v3 || 'N/A'}`,
+              correctAns: 'Timeline: graphical representation of events/time/order | Critical path: shortest time a project will take to complete | Milestones: time or date by which a task must be completed',
+              explanation: 'Gantt charts are often used to visualise project timelines.'
+            };
+          }
+        },
+        {
+          id: 'q17',
+          marks: 5,
+          title: '17. Communication Software',
+          html: `
+            <p class="q-text">What is communication software and what are common examples of it?</p>
+            <div class="options-list">
+              <label class="option-item"><input type="radio" name="q17" value="A" /> A) Software that provides remote access to systems to exchange files and messages in text, images, audio and/or video formats between different computers or users (e.g., Web browsers, Email)</label>
+              <label class="option-item"><input type="radio" name="q17" value="B" /> B) Software that only defragments magnetic disk drives</label>
+              <label class="option-item"><input type="radio" name="q17" value="C" /> C) Software that translates assembly code into hardware signals</label>
+              <label class="option-item"><input type="radio" name="q17" value="D" /> D) Software that calculates financial formulas in a grid</label>
+            </div>
+          `,
+          grade: function() {
+            const sel = document.querySelector('input[name="q17"]:checked');
+            const val = sel ? sel.value : '';
+            return {
+              score: val === 'A' ? 5 : 0,
+              studentAns: val || '(Not answered)',
+              correctAns: 'A) Software that provides remote access to systems to exchange files/messages in text, images, audio/video (e.g., Web browsers, Email)',
+              explanation: 'Communication software provides remote access to systems and exchanges files/messages; common examples are Web browsers and Email.'
+            };
+          }
+        },
+        {
+          id: 'q18',
+          marks: 5,
+          title: '18. Software Licenses: Open Source vs Proprietary Features',
+          html: `
+            <p class="q-text">Match each feature to the correct software license type:</p>
+            <div class="q-sub">
+              <div class="matching-row">
+                <div><strong>1. Free to modify, study, copy or distribute</strong> (1.5 marks)</div>
+                <select id="q18_1">
+                  <option value="">--Select--</option>
+                  <option value="Free/Open source">Free / Open source</option>
+                  <option value="Proprietary">Proprietary</option>
+                </select>
+              </div>
+              <div class="matching-row">
+                <div><strong>2. Access to source code to edit/change and able to edit and distribute</strong> (1.5 marks)</div>
+                <select id="q18_2">
+                  <option value="">--Select--</option>
+                  <option value="Open source">Open source</option>
+                  <option value="Proprietary">Proprietary</option>
+                </select>
+              </div>
+              <div class="matching-row">
+                <div><strong>3. Costs money, produced by 'professional' companies, more regular official updates/support/upgrades/fixes</strong> (2 marks)</div>
+                <select id="q18_3">
+                  <option value="">--Select--</option>
+                  <option value="Proprietary">Proprietary</option>
+                  <option value="Open source">Open source</option>
+                </select>
+              </div>
+            </div>
+          `,
+          grade: function() {
+            const v1 = document.getElementById('q18_1').value;
+            const v2 = document.getElementById('q18_2').value;
+            const v3 = document.getElementById('q18_3').value;
+            let score = 0;
+            if (v1 === 'Free/Open source') score += 1.5;
+            if (v2 === 'Open source') score += 1.5;
+            if (v3 === 'Proprietary') score += 2;
+            return {
+              score: score,
+              studentAns: `1) ${v1 || 'N/A'} | 2) ${v2 || 'N/A'} | 3) ${v3 || 'N/A'}`,
+              correctAns: '1) Free/Open source | 2) Open source | 3) Proprietary',
+              explanation: 'Open source allows editing/distributing source code; Proprietary costs money, is produced by professional companies, and has regular official support.'
+            };
+          }
+        },
+        {
+          id: 'q19',
+          marks: 5,
+          title: '19. Meaning of "Free" and "Open Source Software"',
+          html: `
+            <p class="q-text">Complete the following statements based on the Examiner Tips and Worked Example:</p>
+            <div class="q-sub">
+              <p>• In regard to free software, the term 'free' means free from
+                <span class="inline-blank">
+                  <select id="q19_1">
+                    <option value="">--Select--</option>
+                    <option value="restrictions">restrictions</option>
+                    <option value="electricity">electricity</option>
+                    <option value="passwords">passwords</option>
+                  </select>
+                </span> (1.5 marks) and NOT the
+                <span class="inline-blank">
+                  <select id="q19_2">
+                    <option value="">--Select--</option>
+                    <option value="cost">cost</option>
+                    <option value="speed">speed</option>
+                    <option value="screen size">screen size</option>
+                  </select>
+                </span> of the software (1.5 marks).
+              </p>
+              <p style="margin-top:10px;">• Open source software is available to users to
+                <span class="inline-blank">
+                  <select id="q19_3">
+                    <option value="">--Select--</option>
+                    <option value="modify / distribute / view">modify / distribute / view</option>
+                    <option value="delete all hardware drivers">delete all hardware drivers</option>
+                    <option value="ignore software licences">ignore software licences</option>
+                  </select>
+                </span> the source code. (2 marks)
+              </p>
+            </div>
+          `,
+          grade: function() {
+            const v1 = document.getElementById('q19_1').value;
+            const v2 = document.getElementById('q19_2').value;
+            const v3 = document.getElementById('q19_3').value;
+            let score = 0;
+            if (v1 === 'restrictions') score += 1.5;
+            if (v2 === 'cost') score += 1.5;
+            if (v3 === 'modify / distribute / view') score += 2;
+            return {
+              score: score,
+              studentAns: `1) ${v1 || 'N/A'} | 2) ${v2 || 'N/A'} | 3) ${v3 || 'N/A'}`,
+              correctAns: '1) restrictions | 2) cost | 3) modify / distribute / view',
+              explanation: '"Free" means free from restrictions and NOT the cost; Open source software is available to users to modify/distribute/view the source code.'
+            };
+          }
+        },
+        {
+          id: 'q20',
+          marks: 5,
+          title: '20. Worked Example: Network Operating System & User Management',
+          html: `
+            <p class="q-text">Explain one reason an administrator would use a network operating system to manage users. (Write at least two linked points: e.g., multiple people using the same computer / adding or deleting users, and restricting storage/file access using permissions).</p>
+            <textarea id="q20_text" class="short-answer" placeholder="Type your explanation here..."></textarea>
+          `,
+          grade: function() {
+            const raw = (document.getElementById('q20_text').value || '').trim();
+            const txt = raw.toLowerCase();
+            let score = 0;
+
+            if (
+              (txt.includes('multiple') || txt.includes('many') || txt.includes('shared') || txt.includes('same computer')) &&
+              (txt.includes('user') || txt.includes('computer') || txt.includes('people'))
+            ) {
+              score += 2.5;
+            } else if (txt.includes('add') || txt.includes('delete') || txt.includes('separate account')) {
+              score += 2.5;
+            }
+
+            if (
+              (txt.includes('permission') || txt.includes('access') || txt.includes('rights') || txt.includes('secure') || txt.includes('separate')) &&
+              (txt.includes('file') || txt.includes('storage') || txt.includes('space') || txt.includes('resource') || txt.includes('program'))
+            ) {
+              score += 2.5;
+            }
+
+            return {
+              score: Math.min(5, score),
+              studentAns: raw || '(No answer written)',
+              correctAns: '• Multiple people can use the same computer because users can be added/deleted. • Only specific users can securely access their storage space / files because user permissions can be edited/enforced. • Limited storage on the machine can be shared because the amount of resources/storage each user can access can be controlled.',
+              explanation: 'Worked example requires a linked explanation: action/reason + because clause about adding/deleting users, user permissions, or sharing/controlling storage resources.'
+            };
+          }
+        }
+      ];
+
+      // =========================================================================
+      // RENDER QUESTIONS
+      // =========================================================================
+      const mount = document.getElementById('questionsMount');
+      questions.forEach((q) => {
+        const card = document.createElement('div');
+        card.className = 'question-card';
+        card.innerHTML = `
+          <div class="question-header">
+            <div class="q-title">${q.title}</div>
+            <div class="marks-badge">[${q.marks} Marks]</div>
+          </div>
+          <div>${q.html}</div>
+        `;
+        mount.appendChild(card);
+      });
+
+      // =========================================================================
+      // TIMER (60 MINUTES)
+      // =========================================================================
+      let timeLeft = 60 * 60; // 3600 seconds
+      const timerDisplay = document.getElementById('timerDisplay');
+      const timerBox = document.getElementById('timerBox');
+
+      const timerInterval = setInterval(() => {
+        if (examSubmitted) {
+          clearInterval(timerInterval);
+          return;
+        }
+        timeLeft--;
+        const mins = String(Math.floor(timeLeft / 60)).padStart(2, '0');
+        const secs = String(timeLeft % 60).padStart(2, '0');
+        timerDisplay.textContent = `${mins}:${secs}`;
+
+        if (timeLeft <= 300) {
+          timerBox.classList.add('warning');
+        }
+
+        if (timeLeft <= 0) {
+          clearInterval(timerInterval);
+          alert('⏰ Time is up! Your exam will be submitted automatically.');
+          submitExam();
+        }
+      }, 1000);
+
+      // =========================================================================
+      // SUBMIT & AUTO-CHECK
+      // =========================================================================
+      window.submitExam = function() {
+        if (examSubmitted) return;
+
+        const studentName = nameInput.value.trim();
+        const studentId = idInput.value.trim();
+
+        if (!studentName || !studentId) {
+          alert('⚠️ Please enter your Student Name and Roll Number / ID before submitting!');
+          return;
+        }
+
+        if (!confirm('Are you sure you want to submit your exam? You cannot change answers after submission.')) {
+          return;
+        }
+
+        examSubmitted = true;
+        clearInterval(timerInterval);
+
+        let totalScore = 0;
+        const reviewMount = document.getElementById('reviewMount');
+        reviewMount.innerHTML = '';
+
+        questions.forEach((q) => {
+          const res = q.grade();
+          totalScore += res.score;
+          const roundedScore = Math.round(res.score * 100) / 100;
+
+          const cardClass = roundedScore >= 5 ? 'full-mark' : (roundedScore <= 2 ? 'zero-mark' : '');
+          const reviewCard = document.createElement('div');
+          reviewCard.className = `review-card ${cardClass}`;
+          reviewCard.innerHTML = `
+            <div class="review-header">
+              <span>${q.title}</span>
+              <span style="color:${roundedScore >= 2.5 ? '#16a34a' : '#dc2626'}">Score: ${roundedScore} / ${q.marks}</span>
+            </div>
+            <div class="ans-box student">
+              <strong>👤 Student Answer:</strong><br>${res.studentAns}
+            </div>
+            <div class="ans-box correct">
+              <strong>✅ Correct Answer:</strong><br>${res.correctAns}
+            </div>
+            <div class="ans-box explain">
+              <strong>💡 Explanation:</strong><br>${res.explanation}
+            </div>
+          `;
+          reviewMount.appendChild(reviewCard);
+        });
+
+        totalScore = Math.round(totalScore * 10) / 10;
+
+        let grade = 'F (Fail)';
+        if (totalScore >= 80) grade = 'A* / A (Distinction)';
+        else if (totalScore >= 70) grade = 'A (Excellent)';
+        else if (totalScore >= 60) grade = 'B (Good)';
+        else if (totalScore >= 50) grade = 'C (Pass)';
+        else if (totalScore >= 40) grade = 'D (Borderline)';
+
+        document.getElementById('resStudentInfo').textContent =
+          `Student: ${studentName} (${studentId}) | Tab Switches: ${tabSwitchCount}`;
+        document.getElementById('resScore').textContent = `${totalScore} / 100`;
+        document.getElementById('resGrade').textContent =
+          `Grade: ${grade} | Percentage: ${totalScore}%`;
+
+        document.getElementById('resultSection').style.display = 'block';
+        document.getElementById('submitBtn').textContent = 'Exam Submitted ✔';
+        document.getElementById('submitBtn').disabled = true;
+        document.getElementById('submitBtn').classList.add('btn-danger');
+        document.getElementById('progressText').textContent = `Completed! Final Score: ${totalScore}/100`;
+
+        document.getElementById('resultSection').scrollIntoView({ behavior: 'smooth' });
+      };
+    })();
+  </script>
+</body>
+</html>
